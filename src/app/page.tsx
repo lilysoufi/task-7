@@ -1,64 +1,164 @@
-import Image from "next/image";
+
+import Navbar from "./Home/Navbar";
+import Hero from "./Home/Hero";
+import { BikeForm, heroProps } from "./Interfaces";
+import Explore from "./Home/Explore";
+import SpecialOffers from "./Home/SpecialOffers";
+import BookBike from "./Home/BookBike";
+import PopularPackages from "./Home/PopularPackages";
+import CustomersReview from "./Home/CustomersReview";
+
 
 export default function Home() {
+    let navs = [ 
+    {
+      nav : "Home" 
+    },
+    {
+      nav :  "About Us" 
+    }
+    ,
+    {
+      nav: "Tour Packages" 
+    }
+    ,
+    {
+      nav :"Contact Us"
+    }
+    
+  ]
+
+  let navcontrols  = [
+    {
+      icon : "/logo (2).png",
+      loginbutton : "Login" ,
+      signUpButton : "Sign Up" ,
+      nav : navs
+    }
+  ]
+  
+  let heroTour : heroProps[] = [
+    {
+      image : "/icon_private tours.png",
+      title  : "Number of people" ,
+      placeholder : "Choose number"
+    }
+    ,
+       {
+      image : "/Vector (8).png",
+      title  : "Date" ,
+      placeholder : "Choose Date"
+    }
+    ,
+       {
+      image : "/system-uicons_clock (1).png",
+      title  : "Time" ,
+      placeholder : "Choose Time"
+    }
+    ,
+       {
+      image : "/icon _tour.png",
+      title  : "Tour" ,
+      placeholder : "Select Tour"
+    }
+    ,
+       {
+      image : "/icon_car.png",
+      title  : "Transportation" ,
+      placeholder : "Select Transportation"
+    }
+    
+  ]
+  
+  
+  let statistics : statisticsNumber = [
+    {
+      number : "20+" ,
+      name : "Years Experience"
+    }
+    ,
+    {
+      number : "100+" ,
+      name : "Happy Customer"
+    }
+    ,
+     {
+      number : "15+" ,
+      name : "Choice of Services"
+    }
+    ,
+      {
+      number : "10+" ,
+      name : "Professional Guides"
+    }
+  ]
+  let statisticsData : statisticsProps = [
+    {
+      image : "/Group 2.png",
+      welcome : "WELCOME TO OUR SITE!",
+      title : "We are the best company for your visit" ,
+      paragraph : "After decades of experience, and a whole life in Lucca, we offer you the most complete tourism service in the city. In addition to having bikes and rickshaws to have as much fun as you want, you have the choice of tour guides with whom to tour and drivers for your every need! We offer packages in the way that you get the most at the lowest price. Book with us and we will always be available for you!" ,
+      statistics : statistics
+    }
+  ]
+
+  let bikeForm : BikeForm[] = [
+    {
+      labelName : "Name and Surname" ,
+      placeholder : "Enter your name and surname"
+    }
+    ,
+    {
+      labelName : "Email Address" ,
+      placeholder : "Enter your email address",
+      image : ""
+    }
+    ,
+    {
+      labelName : "Telephone Number" ,
+      placeholder : "Enter your telephone number",
+      image : ""
+    }
+    ,
+    {
+      labelName : "Service Type" ,
+      placeholder : "Select the service types",
+      image : "/Vector (7).png"
+    }
+    ,
+    {
+      labelName : "Date" ,
+      placeholder : "Select the date",
+      image : "/calendar-month (1).png"
+    }
+    ,
+    {
+      labelName : "Time" ,
+      placeholder : "Select the time",
+      image : "/system-uicons_clock.png"
+    }
+  ]
+  
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="">
+      <main >
+       
+        <Navbar 
+        icon = "/logo (2).png" 
+        loginbutton="Login"
+        signUpButton="Sign Up"
+        nav={navs}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        <Hero heroProps={heroTour}/>
+        <Explore />
+      
+        <SpecialOffers />
+        
+        <BookBike bikeprops={bikeForm} />
+        <PopularPackages />
+        <CustomersReview />
+      
       </main>
     </div>
   );
